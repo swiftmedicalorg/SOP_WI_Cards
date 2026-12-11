@@ -25,8 +25,8 @@ window.sopCardSets["man-10"] = {
       media: [
         {
           type: "image",
-          src: man10Images + "intro-medical-technology.png",
-          alt: "Introduction to Medical Device Regulatory Affairs",
+          src: man10Images + "swift-logo.png",
+          alt: "Swift logo",
         },
       ],
     },
@@ -36,6 +36,11 @@ window.sopCardSets["man-10"] = {
       summary:
         "Introduction to Medical Device Regulatory Affairs. Initial release: January 10, 2019. Last updated: May 6th 2026.",
       media: [
+        {
+          type: "image",
+          src: man10Images + "intro-medical-technology.png",
+          alt: "Introduction to Medical Device Regulatory Affairs",
+        },
         {
           type: "button",
           src: man10Url,
@@ -70,9 +75,8 @@ window.sopCardSets["man-10"] = {
     },
     {
       tag: "Products",
-      title: "Swift Medical Product Classifications",
-      summary:
-        "HealX Fiducial Markers\nFDA: Class I\nHealth Canada: Class I\n\nSwift Skin & Wound\nFDA: Class I\nHealth Canada: Class II",
+      title: "HealX Fiducial Markers",
+      summary: "FDA: Class I\nHealth Canada: Class I",
       media: [
         {
           type: "image",
@@ -80,12 +84,26 @@ window.sopCardSets["man-10"] = {
           alt: "HealX fiducial markers",
           caption: "HealX Fiducial Markers",
         },
+      ],
+    },
+    {
+      tag: "Products",
+      title: "Swift Skin & Wound",
+      summary: "FDA: Class I\nHealth Canada: Class II",
+      media: [
         {
           type: "image",
           src: man10Images + "swift-skin-wound-app.png",
           alt: "Swift Skin & Wound app",
           caption: "Swift Skin & Wound",
         },
+      ],
+    },
+    {
+      tag: "Products",
+      title: "Swift Skin & Wound: Risk Status",
+      summary: "FDA: Class I\nHealth Canada: Class II",
+      media: [
         {
           type: "image",
           src: man10Images + "swift-skin-wound-risk-status.png",
@@ -96,9 +114,9 @@ window.sopCardSets["man-10"] = {
     },
     {
       tag: "Products",
-      title: "Swift Ray",
+      title: "Swift Ray 1",
       summary:
-        "Ray 1 and Ray 2\n\nFDA:\nPreviously: QCR, FXN Class I (510k exempt)\nAs of 2026: QJF (bacterial quantification) Class II, FXN (Thermal) subsequent code\n\nHealth Canada: Class II",
+        "FDA:\nPreviously: QCR, FXN Class I (510k exempt)\nAs of 2026: QJF (bacterial quantification) Class II, FXN (Thermal) subsequent code\n\nHealth Canada: Class II",
       media: [
         {
           type: "image",
@@ -106,6 +124,14 @@ window.sopCardSets["man-10"] = {
           alt: "Swift Ray 1: attach, capture and analyze",
           caption: "Ray 1",
         },
+      ],
+    },
+    {
+      tag: "Products",
+      title: "Swift Ray 2",
+      summary:
+        "FDA:\nPreviously: QCR, FXN Class I (510k exempt)\nAs of 2026: QJF (bacterial quantification) Class II, FXN (Thermal) subsequent code\n\nHealth Canada: Class II",
+      media: [
         {
           type: "image",
           src: man10Images + "swift-ray-2.png",
@@ -159,6 +185,13 @@ window.sopCardSets["man-10"] = {
           src: man10Images + "sharepoint-logo.png",
           alt: "SharePoint logo",
         },
+      ],
+    },
+    {
+      tag: "DMS",
+      title: "Document Management System Space",
+      summary: "Current DMS: SharePoint (Nov, 2025).",
+      media: [
         {
           type: "image",
           src: man10Images + "sharepoint-dms-home.png",
@@ -171,6 +204,13 @@ window.sopCardSets["man-10"] = {
       title: "QMS Documentation Hierarchy",
       summary:
         "1. Quality Manual\n2. Standard Operating Procedures (SOP)\n3. Work instructions (WI): very detailed description of specific tasks, with step-by-step instructions on how to do them\n4. Quality Records",
+      media: [
+        {
+          type: "image",
+          src: man10Images + "qms-documentation-hierarchy.png",
+          alt: "QMS documentation hierarchy pyramid: Quality Manual, SOPs, work instructions, quality records",
+        },
+      ],
     },
     {
       tag: "Quality Manual",
@@ -258,11 +298,17 @@ window.sopCardSets["man-10"] = {
           src: man10Images + "quality-system-process-map-slide.jpeg",
           alt: "Quality System Process Map",
         },
+      ],
+    },
+    {
+      tag: "Process Map",
+      title: "Quality System Process Map (Quality Manual)",
+      summary: "Quality Manual, section 4.1.1.",
+      media: [
         {
           type: "image",
           src: man10Images + "quality-manual-process-map.png",
           alt: "Quality System Process Map from the Quality Manual",
-          caption: "Quality Manual, section 4.1.1",
         },
       ],
     },
@@ -325,6 +371,13 @@ window.sopCardSets["man-10"] = {
       title: "Thank You!",
       summary:
         "Thank you for choosing to be a part of the Swift team! The Quality Management System is everyone's responsibility.",
+      media: [
+        {
+          type: "image",
+          src: man10Images + "swift-bolt-icon.png",
+          alt: "Swift lightning bolt icon",
+        },
+      ],
     },
   ],
 };
