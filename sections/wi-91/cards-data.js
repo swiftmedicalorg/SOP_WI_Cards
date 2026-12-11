@@ -32,8 +32,28 @@ const cards = [
   {
     type: 'basic-card',
     title: 'Production Area',
-    description: 'The production area is used for the production, inspection, storage and packaging of Swift Medical hardware products. It is closed with controlled access and is only accessible by Operations, R&D and QA-RA personnel.',
+    description: 'The production area is used for the production, inspection, storage and packaging of Swift Medical hardware products. It is closed with controlled access through a mag locked door and is only accessible to ProdOps team members (access cards) and the Operations Officer (key fob), except Building Security/Personnel in case of an emergency or maintenance. A separate locked storage room, as an extension of the Production area, is accessible only to those same team members via a key.',
     imageUrl: 'https://images.unsplash.com/photo-1689071594539-a273ffe8dfed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYwNjl8MHwxfGFsbHw5fHx8fHx8Mnx8MTY4OTA4OTUwOXw&ixlib=rb-4.0.3&q=80&w=1080'
+  },
+  {
+    type: 'quiz',
+    title: 'How is access to the Production Area controlled?',
+    options: [
+      { text: 'Through a mag locked door', correct: true },
+      { text: 'It is open to all Swift employees', correct: false },
+      { text: 'By a sign-in sheet at reception', correct: false }
+    ],
+    comment: 'The Production Area is accessed through a mag locked door.'
+  },
+  {
+    type: 'quiz',
+    title: 'Who has access to the Production Area?',
+    options: [
+      { text: 'ProdOps team members (access cards) and the Operations Officer (key fob)', correct: true },
+      { text: 'All Operations, R&D and QA-RA personnel', correct: false },
+      { text: 'Any employee with building access', correct: false }
+    ],
+    comment: 'Only ProdOps team members (access cards) and the Operations Officer (key fob) have access, except Building Security/Personnel in an emergency or for maintenance.'
   },
   {
     type: 'basic-card',
