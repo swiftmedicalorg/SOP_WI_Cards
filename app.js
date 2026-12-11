@@ -137,6 +137,8 @@
 
       if (matchingKeys.length === 0) return;
 
+      matchingKeys.sort(compareDeckKeys);
+
       const label = document.createElement("label");
       label.className = "deck-picker-field";
       label.textContent = group.label;
@@ -172,6 +174,24 @@
     return [documentName, deck.documentTitle || deck.title || setKey]
       .filter(Boolean)
       .join(" | ");
+  }
+
+  function compareDeckKeys(firstKey, secondKey) {
+    const firstDeck = cardSets[firstKey];
+    const secondDeck = cardSets[secondKey];
+    const typeComparison = String(firstDeck.documentType || "").localeCompare(
+      String(secondDeck.documentType || "")
+    );
+
+    if (typeComparison !== 0) return typeComparison;
+
+    const firstNumber = Number.parseInt(firstDeck.documentNumber, 10);
+    const secondNumber = Number.parseInt(secondDeck.documentNumber, 10);
+    if (Number.isFinite(firstNumber) && Number.isFinite(secondNumber)) {
+      return firstNumber - secondNumber;
+    }
+
+    return String(firstKey).localeCompare(String(secondKey));
   }
 
 

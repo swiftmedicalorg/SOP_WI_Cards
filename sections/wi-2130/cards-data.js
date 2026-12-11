@@ -18,7 +18,7 @@ const cards = [
   {
     type: "basic",
     title: "Place Button",
-    description: "The assembly process involves several steps, including preparing and cleaning the work area, retrieving the necessary parts for assembly, placing a protective silicone mat on top of the ESD mat, placing the button on the housing back face cover, and using the suction pickup tool to handle the GE window.",
+    description: "The assembly process involves several steps, including preparing and cleaning the work area, retrieving the necessary parts for assembly, placing a protective silicone mat on top of the ESD mat, placing the button on the housing back face cover, and using the suction pickup tool to handle the GE window. Document ESD wrist strap use in the Device History Record (DHR) per section 6.3, step 2.",
     image: "https://cdn1.7taps.com/Production/18397/470ee7b9-ed63-43a2-8852-d8d36d5ed474"
   },
   {

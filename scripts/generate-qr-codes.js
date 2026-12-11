@@ -7,23 +7,6 @@ const repositoryRoot = path.resolve(__dirname, "..");
 const siteUrl = "https://swiftmedicalorg.github.io/SOP_WI_Cards/";
 const robotoRegularFont = fs.readFileSync(path.join(repositoryRoot, "assets", "fonts", "Roboto-Regular.ttf")).toString("base64");
 const robotoBlackFont = fs.readFileSync(path.join(repositoryRoot, "assets", "fonts", "Roboto-Black.ttf")).toString("base64");
-const legacySetKeys = [
-  "sop-2384",
-  "sop-33",
-  "sop-34",
-  "sop-35",
-  "sop-37",
-  "sop-39",
-  "sop-41",
-  "tmp-2575",
-  "wi-1959",
-  "wi-196",
-  "wi-2130",
-  "wi-222",
-  "wi-70",
-  "wi-74",
-  "wi-91",
-];
 const multiDocumentDecks = {
   "reference-wis-external-healx-production": {
     documentLabel: "WI 2731, WI 2732\nWI 2737",
@@ -101,6 +84,23 @@ function loadCardSet(filePath) {
   };
 }
 
+function findCardDataFiles(directory) {
+  const files = [];
+
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...findCardDataFiles(entryPath));
+    } else if (entry.name === "cards-data.js") {
+      files.push(entryPath);
+    }
+  }
+
+  return files;
+}
+
 async function createQrImage({ documentLabel, outputPath, setKey, title }) {
   const url = `${siteUrl}?set=${encodeURIComponent(setKey)}`;
   const qrSvg = await QRCode.toString(url, { errorCorrectionLevel: "M", margin: 0, type: "svg" });
@@ -122,20 +122,12 @@ async function createQrImage({ documentLabel, outputPath, setKey, title }) {
 }
 
 async function createSectionCodes() {
-  const indexHtml = fs.readFileSync(path.join(repositoryRoot, "index.html"), "utf8");
   const requestedSetKey = process.env.QR_SET;
-  const activeCardFiles = [...indexHtml.matchAll(/src="\.\/(sections\/[^\"]+\/cards-data\.js)"/g)]
-    .map((match) => match[1]);
-  const legacyCardFiles = legacySetKeys.map(function (setKey) {
-    return `sections/${setKey}/cards-data.js`;
-  });
-  const cardFiles = [...new Set([...activeCardFiles, ...legacyCardFiles])]
-    .filter((relativeFilePath) => !requestedSetKey || relativeFilePath.includes(`/${requestedSetKey}/`));
+  const cardFiles = findCardDataFiles(repositoryRoot);
 
-  for (const relativeFilePath of cardFiles) {
-    const filePath = path.join(repositoryRoot, relativeFilePath);
+  for (const filePath of cardFiles) {
     const cardSet = loadCardSet(filePath);
-    if (!cardSet) {
+    if (!cardSet || (requestedSetKey && cardSet.setKey !== requestedSetKey)) {
       continue;
     }
 

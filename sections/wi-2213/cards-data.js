@@ -53,7 +53,7 @@ window.sopCardSets["wi-2213"] = {
       tag: "Preparation",
       title: "Steps 1-2: Select and Open the Board Package",
       summary:
-        "1. From the box labeled “Unflashed PCBs” in the Post QC locker, take out one package containing both the Sinatra ring board and Sinatra driver board. From the Sinatra section of the White sliding closet, get the devboard [SUP-C021] and USB cable (micro B) [SUP-C022] from the components compartment.\n\n2. Don ESD Wrist Wraps when handling driverboard. Cut open the package carefully with scissors to remove the DRIVER BOARD ONLY. Leave the section of the package with the ring board sealed and closed; it does not need to be opened for this process.",
+        "1. From the box labeled “Unflashed PCBs” in the Post QC locker, take out one package containing both the Ray 1 ring board and Ray 1 driver board. From the Ray 1 section of the White sliding closet, get the devboard [SUP-C021] and USB cable (micro B) [SUP-C022] from the components compartment.\n\n2. Don ESD Wrist Wraps when handling the driverboard. Cut open the package carefully with scissors to remove the DRIVER BOARD ONLY. Leave the section of the package with the ring board sealed and closed; it does not need to be opened for this process.",
       media: [
         {
           type: "image",
@@ -129,8 +129,8 @@ window.sopCardSets["wi-2213"] = {
         {
           type: "image",
           src: "./sections/wi-2213/images/step-5-driverboard-holes.png",
-          alt: "Sinatra driverboard connection holes",
-          caption: "Figure 7: Sinatra Driverboard text next to connection holes.",
+          alt: "Ray 1 driverboard connection holes",
+          caption: "Figure 7: Ray 1 driverboard text next to connection holes.",
         },
       ],
     },
@@ -184,13 +184,13 @@ window.sopCardSets["wi-2213"] = {
       tag: "Configuration Step 11",
       title: "Steps 11-12: Add the Firmware Files",
       summary:
-        "11. After selecting add file, two locations should be listed as follows:\n\na) ops/ops-firmware/sinatra-firmware/build/sinatra-fw-1.5.0.hex\n\nb) ops/ops-firmware/sinatra-firmware/extern/nrf_softdevice/s112_nrf52_6.1.0_softdevice.hex\n\n12. After the files are added, the file memory layout should look like Figure 14.",
+        "11. After selecting Add file, add the firmware file first, followed by the softdevice file, from these locations:\n\na) ops/ops-firmware/sinatra-firmware/build/sinatra-fw-1.5.0.hex\n\nb) ops/ops-firmware/sinatra-firmware/extern/nrf_softdevice/s112_nrf52_6.1.0_softdevice.hex\n\nThe filenames shown are version-specific and may change when firmware versions change. Verify and select the current firmware and softdevice filenames rather than assuming these version numbers are current.\n\n12. After the files are added, the file memory layout should look like Figure 14.",
       media: [
         {
           type: "image",
           src: "./sections/wi-2213/images/step-11-file-selection.png",
           alt: "Firmware file selection",
-          caption: "Figure 13: Firmware file selection.",
+          caption: "Figure 12: Selection of which files to add.",
         },
         {
           type: "image",
@@ -236,7 +236,7 @@ window.sopCardSets["wi-2213"] = {
       tag: "Flashing Step 15",
       title: "Steps 15-17: Write, Reset, and Confirm Flashing",
       summary:
-        "15. Once log shows “Device is loaded and ready for further operation”. Click Erase & Write. This will flash the updated firmware onto the connected Ray 1.\n\n16. In the nRF Connect for Desktop app, click Reset. This will boot the Ray1 device.\n\n17. The Sinatra device should start flashing from the blue LED once every three seconds. If you do not see the flashing, repeat flashing steps 13-16, verify the wires are connected correctly using Table 1, or hard reset the Sinatra device by pressing the power button for at least 10 seconds.",
+        "15. Once the log shows “Device is loaded and ready for further operation,” click Erase & Write. This will flash the updated firmware onto the connected Ray 1.\n\n16. In the nRF Connect for Desktop app, click Reset. This will boot the Ray 1 device.\n\n17. The Ray 1 device should start flashing from the blue LED once every three seconds. If you do not see the flashing, repeat flashing steps 13-16, verify the wires are connected correctly using Table 1, or hard reset the Ray 1 device by pressing the power button for at least 10 seconds.",
       media: [
         {
           type: "image",
@@ -247,14 +247,14 @@ window.sopCardSets["wi-2213"] = {
         {
           type: "image",
           src: "./sections/wi-2213/images/step-16-reset.png",
-          alt: "Resetting the Sinatra device",
-          caption: "Figure 18: Resetting the Sinatra device.",
+          alt: "Resetting the Ray 1 device",
+          caption: "Figure 18: Resetting the Ray 1 device.",
         },
         {
           type: "image",
           src: "./sections/wi-2213/images/step-17-blue-led.png",
-          alt: "Blue LED flashing on the Sinatra device",
-          caption: "Figure 19: Sinatra device flashing from blue LED.",
+          alt: "Blue LED flashing on the Ray 1 device",
+          caption: "Figure 19: Ray 1 device flashing from blue LED.",
         },
       ],
     },
@@ -282,12 +282,12 @@ window.sopCardSets["wi-2213"] = {
       tag: "Recording",
       title: "Steps 19-20: Record Inventory Information",
       summary:
-        "19. In the document Sinatra Inventory [SIN-REC-2381_A], navigate to the tab “Status(210803-Present)” page, and fill out the required information in a new row. In column “A”, copy the preceding Full SN and paste to the new row. You shall see an automatically generated code.\n\nFill out the columns: SN (serial number) of the Ray 1 device, Status (should be in Prod), Driver (should be same as SN), Ringboard SN (should be same as SN), HW Version (Hardware), and FW (Firmware) that was flashing on to the Sinatra Device.\n\n20. If flashing multiple boards, refer back to Steps and repeat steps 6-19.",
+        "19. In the Ray 1 Inventory [SIN-REC-2381_A], navigate to the “Status(210803-Present)” tab and fill out the required information in a new row. In column A, copy the preceding Full SN into the new row; an automatically generated code should appear.\n\nFill out the columns: SN (serial number) of the Ray 1 device, using the driverboard SN unless there is a special case; Status (should be Prod); Driver (should be the same as SN); Ringboard SN (should be the same as SN); HW Version (hardware); and FW (firmware flashed onto the Ray 1 device). The SN, Driver, and Ringboard SN are generally the same. Board serial numbers are formatted as SN: 00XXX; enter the XXX digits in the sheet.\n\n20. If flashing multiple boards, repeat steps 6-19.",
       media: [
         {
           type: "image",
           src: "./sections/wi-2213/images/step-19-inventory.png",
-          alt: "Sinatra inventory record",
+          alt: "Ray 1 inventory record",
           caption: "Figure 22: Inventory record fields.",
         },
         {

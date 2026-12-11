@@ -27,7 +27,12 @@ const cards = [
   {
     type: 'basic-card',
     title: 'Data Collection',
-    description: 'Tools and services chosen for data collection are geared towards providing advanced mobile & web analytics to help collect a wealth of data.\n\nAll data collection and analytic tools and services are subject to supplier evaluation prior to use.\n\nOnce data is collected, characteristics and trends of products shall be generated through business intelligence tools.'
+    description: 'Designated data collection methods are used to gather relevant software and quality data.\n\nAll data collection and analytic tools and services are subject to supplier evaluation prior to use.\n\nOnce data is collected, characteristics and trends of products shall be generated through business intelligence tools.'
+  },
+  {
+    type: 'basic-card',
+    title: 'Quality Metric Review Report',
+    description: 'The Quality Metric Review Report (QMRR) is a quality document used to consolidate relevant quality metrics, performance trends, and conclusions from data analysis.\n\nThe QMRR is maintained and updated at least quarterly, as applicable to the data available, and supports the annual Management Review.'
   },
   {
     type: 'quiz',
@@ -48,7 +53,7 @@ const cards = [
   {
     type: 'basic-card',
     title: 'QA/RA and Data',
-    description: 'Process Monitoring: QA/RA personnel shall coordinate all data analysis activities, including the compilation of all data and reporting conclusions and trends to the top management.',
+    description: 'Process Monitoring: QA/RA personnel shall coordinate all data analysis activities, including the compilation of all data and reporting conclusions and trends to Top Management. Relevant quality data shall be compiled and analyzed at least quarterly.\n\nThe quarterly analysis and conclusions shall be documented and consolidated in the QMRR, which serves as an input to the annual Management Review.',
     imageUrl: 'https://images.unsplash.com/photo1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyMDYwNjl8MHwxfHNlYXJjaHwxfHxkYXRhfGVufDB8fHx8MTY4NzQzMTQ2M3ww&ixlib=rb-4.0.3&q=80&w=1080'
   },
   {

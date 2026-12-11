@@ -65,6 +65,14 @@ window.sopCardSets["wi-2600"] = {
         "Success criteria: green indicator turns on for resistance between 750 kOhms and 10 MOhms. If not, verify connections and power, try another ground, then escalate to engineering if needed.",
     },
     {
+      tag: "Step 5",
+      title: "Step 5",
+      summary:
+        "Record ESD wrist strap verification in the Device History Record (DHR), confirming the strap was used, tested and passed, and the operator was grounded while handling open product.",
+      body:
+        "The Operations manager/officer reviews the ESD verification and signs off in the DHR.",
+    },
+    {
       tag: "WI",
       title: "WI 2600",
       summary: "Click to Open the Full WI",
